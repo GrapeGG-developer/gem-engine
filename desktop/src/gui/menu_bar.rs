@@ -179,6 +179,21 @@ impl MenuBar {
                         }
                     });
                 });
+                ui.menu_button("GEM", |ui| {
+                    ui.label("GEM Engine · GrapeScript©");
+                    ui.separator();
+                    if ui.button("Open mods/ folder").clicked() {
+                        let _ = std::fs::create_dir_all("mods");
+                        #[cfg(windows)]
+                        let _ = std::process::Command::new("explorer").arg("mods").spawn();
+                        ui.close();
+                    }
+                    if ui.button("About GEM Engine").clicked() {
+                        dialogs.open_about_screen();
+                        ui.close();
+                    }
+                });
+
                 ui.menu_button(text(locale, "help-menu"), |ui| {
                     if ui.button(text(locale, "help-menu-join-discord")).clicked() {
                         self.launch_website(ui, "https://discord.gg/ruffle");
