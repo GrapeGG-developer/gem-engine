@@ -182,6 +182,14 @@ impl MenuBar {
                 ui.menu_button("GEM", |ui| {
                     ui.label("GEM Engine · GrapeScript©");
                     ui.separator();
+                    if ui.button("Cheats: Unlock all 16 levels").clicked() {
+                        let _ = std::fs::create_dir_all("runtime/trainer");
+                        let _ = std::fs::write(
+                            "runtime/trainer/trainer_unlock.json",
+                            r#"{"shared_object":"Wheely2-0.99","levels_opened":16,"sandbox_unlocked":true}"#,
+                        );
+                        ui.close();
+                    }
                     if ui.button("Open mods/ folder").clicked() {
                         let _ = std::fs::create_dir_all("mods");
                         #[cfg(windows)]
