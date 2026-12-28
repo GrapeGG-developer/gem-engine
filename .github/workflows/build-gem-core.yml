@@ -1,0 +1,28 @@
+name: Build GEM Engine Core (Windows x86_64)
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "gem-*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-win64:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build ruffle_desktop (GEM Engine core)
+        run: cargo build --release --package ruffle_desktop --bin ruffle_desktop
+      - name: Package gem_core.exe
+        shell: pwsh
+        run: |
+          Copy-Item "target\release\ruffle_desktop.exe" "gem_core.exe" -Force
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: gem-core-win64
+          path: gem_core.exe
