@@ -180,7 +180,7 @@ impl MenuBar {
                     });
                 });
                 ui.menu_button("GEM", |ui| {
-                    ui.label("GEM Engine · GrapeScript©");
+                    ui.label("GEM Engine · GrapeScript© Corporation");
                     ui.separator();
                     if ui.button("Cheats: Unlock all 16 levels").clicked() {
                         let _ = std::fs::create_dir_all("runtime/trainer");
@@ -207,12 +207,12 @@ impl MenuBar {
                         self.launch_website(ui, "https://discord.gg/ruffle");
                     }
                     if ui.button(text(locale, "help-menu-report-a-bug")).clicked() {
-                        self.launch_website(ui, "https://github.com/ruffle-rs/ruffle/issues/new?assignees=&labels=bug&projects=&template=bug_report.yml");
+                        self.launch_website(ui, "https://github.com/GrapeGG-developer/gem-engine/issues/new");
                     }
                     if ui.button(text(locale, "help-menu-sponsor-development")).clicked() {
                         self.launch_website(ui, "https://opencollective.com/ruffle/");
                     }
-                    if ui.button(text(locale, "help-menu-translate-ruffle")).clicked() {
+                    if ui.button("Translate GEM Engine").clicked() {
                         self.launch_website(ui, "https://crowdin.com/project/ruffle");
                     }
                     ui.separator();
