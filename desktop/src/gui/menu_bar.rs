@@ -182,14 +182,6 @@ impl MenuBar {
                 ui.menu_button("GEM", |ui| {
                     ui.label("GEM Engine · GrapeScript© Corporation");
                     ui.separator();
-                    if ui.button("Cheats: Unlock all 16 levels").clicked() {
-                        let _ = std::fs::create_dir_all("runtime/trainer");
-                        let _ = std::fs::write(
-                            "runtime/trainer/trainer_unlock.json",
-                            r#"{"shared_object":"Wheely2-0.99","levels_opened":16,"sandbox_unlocked":true}"#,
-                        );
-                        ui.close();
-                    }
                     if ui.button("Open mods/ folder").clicked() {
                         let _ = std::fs::create_dir_all("mods");
                         #[cfg(windows)]
@@ -203,17 +195,17 @@ impl MenuBar {
                 });
 
                 ui.menu_button(text(locale, "help-menu"), |ui| {
-                    if ui.button(text(locale, "help-menu-join-discord")).clicked() {
-                        self.launch_website(ui, "https://discord.gg/ruffle");
+                    if ui.button("GEM Engine repository").clicked() {
+                        self.launch_website(ui, "https://github.com/GrapeGG-developer/gem-engine");
                     }
                     if ui.button(text(locale, "help-menu-report-a-bug")).clicked() {
                         self.launch_website(ui, "https://github.com/GrapeGG-developer/gem-engine/issues/new");
                     }
-                    if ui.button(text(locale, "help-menu-sponsor-development")).clicked() {
-                        self.launch_website(ui, "https://opencollective.com/ruffle/");
+                    if ui.button("GEM Engine source").clicked() {
+                        self.launch_website(ui, "https://github.com/GrapeGG-developer/gem-engine");
                     }
-                    if ui.button("Translate GEM Engine").clicked() {
-                        self.launch_website(ui, "https://crowdin.com/project/ruffle");
+                    if ui.button("Contributing to GEM Engine").clicked() {
+                        self.launch_website(ui, "https://github.com/GrapeGG-developer/gem-engine");
                     }
                     ui.separator();
                     if ui.button(text(locale, "help-menu-about")).clicked() {

@@ -2,21 +2,21 @@
 name = "ruffle_desktop"
 authors.workspace = true
 edition.workspace = true
-homepage.workspace = true
+homepage = "https://github.com/GrapeGG-developer/gem-engine"
 license.workspace = true
-repository.workspace = true
+repository = "https://github.com/GrapeGG-developer/gem-engine"
 rust-version.workspace = true
 version.workspace = true
 
 [package.metadata.winresource]
 # https://learn.microsoft.com/en-us/windows/win32/menurc/stringfileinfo-block
-ProductName = "Ruffle"
-FileDescription = "Adobe Flash Player emulator"
-CompanyName = "Ruffle LLC"
-LegalCopyright = "Copyright © 2018 Ruffle LLC and Ruffle contributors"
+ProductName = "GEM Engine"
+FileDescription = "GEM Engine Flash Player"
+CompanyName = "GrapeScript© Corporation"
+LegalCopyright = "Copyright © GrapeScript© Corporation"
 # InternalName should be the same as the module name
-InternalName = "ruffle_desktop"
-OriginalFilename = "ruffle.exe"
+InternalName = "gem_engine"
+OriginalFilename = "gem_core.exe"
 
 [lints]
 workspace = true
